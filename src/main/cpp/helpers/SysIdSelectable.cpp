@@ -11,10 +11,10 @@
 #include <utility>
 #include <vector>
 
-SysIdSelectable::SysIdSelectable(std::vector<std::pair<std::string, std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>> &&routines) {
+SysIdSelectable::SysIdSelectable(std::vector<std::pair<std::string, std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>>&& routines) {
   std::vector<std::string> routine_names{};
 
-  for (auto &&routine : routines) {
+  for (auto&& routine : routines) {
     routine_names.push_back(routine.first);
     m_routines.emplace_back(std::move(routine.second));
   }
@@ -43,13 +43,13 @@ void SysIdSelectable::PublishTunable(wpi::tunables::TunableTable& table) {
 }
 
 std::vector<std::pair<uint, std::unique_ptr<wpi::cmd::Command>>> SysIdSelectable::ExpandRoutineCommands(
-  std::vector<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>> &routines
+  std::vector<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>& routines
 ) {
   std::vector<std::pair<uint, std::unique_ptr<wpi::cmd::Command>>> vec{};
   vec.reserve(routines.size() * 4);
 
   uint id = 0;
-  for (auto &routine : routines) {
+  for (auto& routine : routines) {
     vec.emplace_back(id + (uint)SysIdSubroutine::QUASISTATIC_FORWARD, routine->Quasistatic(wpi::cmd::sysid::Direction::FORWARD).Unwrap());
     vec.emplace_back(id + (uint)SysIdSubroutine::QUASISTATIC_REVERSE, routine->Quasistatic(wpi::cmd::sysid::Direction::REVERSE).Unwrap());
     vec.emplace_back(id + (uint)SysIdSubroutine::DYNAMIC_FORWARD, routine->Dynamic(wpi::cmd::sysid::Direction::FORWARD).Unwrap());
@@ -61,13 +61,13 @@ std::vector<std::pair<uint, std::unique_ptr<wpi::cmd::Command>>> SysIdSelectable
 }
 
 std::vector<std::pair<std::string, uint>> SysIdSelectable::ExpandRoutineChoices(
-  std::vector<std::string> &routine_names
+  std::vector<std::string>& routine_names
 ) {
   std::vector<std::pair<std::string, uint>> vec{};
   vec.reserve(routine_names.size() * 4);
 
   uint id = 0;
-  for (auto &routine_name : routine_names) {
+  for (auto& routine_name : routine_names) {
     vec.emplace_back(routine_name + " Quasistatic Forward", id + (uint)SysIdSubroutine::QUASISTATIC_FORWARD);
     vec.emplace_back(routine_name + " Quasistatic Reverse", id + (uint)SysIdSubroutine::QUASISTATIC_REVERSE);
     vec.emplace_back(routine_name + " Dynamic Forward", id + (uint)SysIdSubroutine::DYNAMIC_FORWARD);

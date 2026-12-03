@@ -16,12 +16,12 @@ public:
   RevSwerveModule(wpi::CANPort canPort, int driveCanID, int steerCanID, wpi::units::angle::turn_t offset);
 
   // Utility Methods
-  void UtilInit(wpi::telemetry::TelemetryTable &table) override;
+  void UtilInit(wpi::telemetry::TelemetryTable& table) override;
   void UtilExit() override;
 
   // Live PID tuning
-  void UpdateDrivePID(PIDUpdate &update) override;
-  void UpdateSteerPID(PIDUpdate &update) override;
+  void UpdateDrivePID(PIDUpdate& update) override;
+  void UpdateSteerPID(PIDUpdate& update) override;
 
   // Is the swerve module in a "healthy" state?
   bool GetStatus() const override;
@@ -43,7 +43,7 @@ public:
 
   const wpi::math::SwerveModuleVelocity GetVelocity() override;
   const wpi::math::SwerveModulePosition GetPosition() override;
-  void SetDesiredVelocity(wpi::math::SwerveModuleVelocity &velocity) override;
+  void SetDesiredVelocity(wpi::math::SwerveModuleVelocity& velocity) override;
   void Stop() override;
 
 private:

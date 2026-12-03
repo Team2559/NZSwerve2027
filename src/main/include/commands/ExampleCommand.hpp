@@ -1,12 +1,13 @@
-// Copyright (c) FIRST and other WPILib contributors.
+// Copyright (c) FRC 2559, FIRST, and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
 #pragma once
 
+#include <wpi/commands2/Command.hpp>
+#include <wpi/commands2/CommandHelper.hpp>
+
 #include "subsystems/ExampleSubsystem.hpp"
-#include "wpi/commands2/Command.hpp"
-#include "wpi/commands2/CommandHelper.hpp"
 
 /**
  * An example command that uses an example subsystem.
@@ -17,7 +18,7 @@
  */
 class ExampleCommand
     : public wpi::cmd::CommandHelper<wpi::cmd::Command, ExampleCommand> {
- public:
+public:
   /**
    * Creates a new ExampleCommand.
    *
@@ -27,6 +28,6 @@ class ExampleCommand
 
   void DoThing();
 
- private:
+private:
   ExampleSubsystem* subsystem;
 };

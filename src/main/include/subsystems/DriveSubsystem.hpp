@@ -6,6 +6,9 @@
 
 #include <AHRS.h>
 #include <choreo/Choreo.hpp>
+#include <wpi/commands2/CommandPtr.hpp>
+#include <wpi/commands2/SubsystemBase.hpp>
+#include <wpi/commands2/sysid/SysIdRoutine.hpp>
 #include <wpi/math/controller/PIDController.hpp>
 #include <wpi/math/estimator/SwerveDrivePoseEstimator3d.hpp>
 #include <wpi/math/kinematics/SwerveDriveKinematics.hpp>
@@ -13,13 +16,10 @@
 #include <wpi/math/kinematics/SwerveModulePosition.hpp>
 #include <wpi/math/kinematics/SwerveModuleVelocity.hpp>
 #include <wpi/smartdashboard/Field2d.hpp>
-#include <wpi/commands2/CommandPtr.hpp>
-#include <wpi/commands2/SubsystemBase.hpp>
-#include <wpi/commands2/sysid/SysIdRoutine.hpp>
+#include <wpi/telemetry/TelemetryTable.hpp>
 #include <wpi/units/angular_velocity.hpp>
 #include <wpi/units/length.hpp>
 #include <wpi/units/velocity.hpp>
-#include <wpi/telemetry/TelemetryTable.hpp>
 
 #include <memory>
 
@@ -66,7 +66,7 @@ public:
   /**
    * Move towards the choreo trajectory sample position (with PID feedback)
    */
-  void FollowTrajectory(const choreo::SwerveSample &sample);
+  void FollowTrajectory(const choreo::SwerveSample& sample);
 
   /**
    * Move the module steering to be aligned for the requested direction of travel
@@ -143,8 +143,7 @@ public:
 
 private:
   // The four swerve modules.
-  std::unique_ptr<SwerveModule>
-    frontLeftModule;
+  std::unique_ptr<SwerveModule> frontLeftModule;
   std::unique_ptr<SwerveModule> frontRightModule;
   std::unique_ptr<SwerveModule> rearLeftModule;
   std::unique_ptr<SwerveModule> rearRightModule;
@@ -171,5 +170,5 @@ private:
   wpi::math::ChassisVelocities m_velocity;
 
   // Dashboard logging table
-  wpi::telemetry::TelemetryTable &table;
+  wpi::telemetry::TelemetryTable& table;
 };

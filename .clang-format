@@ -31,4 +31,6 @@ IncludeCategories:
 IndentCaseLabels: true
 NamespaceIndentation: All
 PackConstructorInitializers: NextLine
+PointerAlignment: Left
+ReferenceAlignment: Pointer
 ...

@@ -1,42 +1,59 @@
+// Copyright (c) FRC 2559, FIRST, and other WPILib contributors.
+// Open Source Software; you can modify and/or share it under the terms of
+// the WPILib BSD license file in the root directory of this project.
+
+#include "opmode/DriveOnly.hpp"
+
 #include <wpi/commands2/InstantCommand.hpp>
 #include <wpi/commands2/RunCommand.hpp>
 #include <wpi/net/WebServer.hpp>
 #include <wpi/system/Filesystem.hpp>
 
-#include "helpers/GamepadUtil.h"
-#include "opmode/DriveOnly.hpp"
+#include <tuple>
 
-DriveOnly::DriveOnly(Robot &robot) : robot{robot} {
+#include "helpers/GamepadUtil.h"
+
+DriveOnly::DriveOnly(Robot& robot) : robot{robot} {
   wpi::net::WebServer::GetInstance().Start(
-      5800, wpi::filesystem::GetDeployDirectory());
+    5800, wpi::filesystem::GetDeployDirectory()
+  );
 }
 
-void DriveOnly::Start() { SetupDriverBindings(); }
-void DriveOnly::End() { TeardownDriverBindings(); }
+void DriveOnly::Start() {
+  SetupDriverBindings();
+}
+void DriveOnly::End() {
+  TeardownDriverBindings();
+}
 
 void DriveOnly::SetupDriverBindings() {
   robot.m_driveSubsystem.SetDefaultCommand(
-      wpi::cmd::RunCommand(
-          [this]() {
-            const auto controls = GetDriveTeleopControls();
+    wpi::cmd::RunCommand(
+      [this]() {
+        const auto controls = GetDriveTeleopControls();
 
-            robot.m_driveSubsystem.Drive(
-                std::get<0>(controls) * DriveConstants::kMaxDriveSpeed,
-                std::get<1>(controls) * DriveConstants::kMaxDriveSpeed,
-                std::get<2>(controls) * DriveConstants::kMaxTurnRate,
-                std::get<3>(controls));
-          },
-          {&robot.m_driveSubsystem})
-          .WithName("TeleopDrive"));
+        robot.m_driveSubsystem.Drive(
+          std::get<0>(controls) * DriveConstants::kMaxDriveSpeed,
+          std::get<1>(controls) * DriveConstants::kMaxDriveSpeed,
+          std::get<2>(controls) * DriveConstants::kMaxTurnRate,
+          std::get<3>(controls)
+        );
+      },
+      {&robot.m_driveSubsystem}
+    )
+      .WithName("TeleopDrive")
+  );
 
   m_driverController.Guide().OnTrue(
-      wpi::cmd::InstantCommand(
-          [this]() {
-            robot.m_driveSubsystem.ResetFieldOrientation(m_isRedAlliance);
-          },
-          {&robot.m_driveSubsystem})
-          .IgnoringDisable(true)
-          .WithName("Reset Field Orientation"));
+    wpi::cmd::InstantCommand(
+      [this]() {
+        robot.m_driveSubsystem.ResetFieldOrientation(m_isRedAlliance);
+      },
+      {&robot.m_driveSubsystem}
+    )
+      .IgnoringDisable(true)
+      .WithName("Reset Field Orientation")
+  );
 }
 
 void DriveOnly::TeardownDriverBindings() {}
@@ -101,6 +118,5 @@ std::tuple<double, double, double, bool> DriveOnly::GetDriveTeleopControls() {
   // Rescale final rotation speed to be more controllable
   rightStickRot = ConditionRawJoystickInput(rightStickRot);
 
-  return std::make_tuple(leftStickX, leftStickY, rightStickRot,
-                         m_fieldOriented);
+  return std::make_tuple(leftStickX, leftStickY, rightStickRot, m_fieldOriented);
 }

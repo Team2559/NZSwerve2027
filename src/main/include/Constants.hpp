@@ -68,8 +68,8 @@ namespace DriveConstants {
   // This is used for both distance and velocity control. If this is off, it
   // will throw off kMaxDriveSpeed and kMaxTurnRate, as well as drive values.
   inline constexpr wpi::units::unit_t<
-      wpi::units::compound_unit<wpi::units::meter, wpi::units::inverse<wpi::units::turn>>>
-      kDriveDistancePerRotation = 4.00_in * wpi::units::constants::pi / wpi::units::turn_t{kDriveGearRatio};
+    wpi::units::compound_unit<wpi::units::meter, wpi::units::inverse<wpi::units::turn>>>
+    kDriveDistancePerRotation = 4.00_in * wpi::units::constants::pi / wpi::units::turn_t{kDriveGearRatio};
 
   // SDS Mk3 Standard (or Fast) Max Free Speed: 12.1 (or 14.4) feet/second;
   // Review your motor and swerve module configuration for nominal free speed
@@ -85,8 +85,8 @@ namespace DriveConstants {
   // may need to be empirically adjusted, but check kDriveMetersPerRotation
   // before making any adjustment here.
   const wpi::units::meter_t kDriveMetersPerSteerCircle =
-      M_PI *
-      wpi::units::math::sqrt(wpi::units::math::pow<2>(kWheelbaseLength) + wpi::units::math::pow<2>(kWheelbaseWidth));
+    M_PI *
+    wpi::units::math::sqrt(wpi::units::math::pow<2>(kWheelbaseLength) + wpi::units::math::pow<2>(kWheelbaseWidth));
 
   // This is the maximum rotational speed -- not of a swerve module, but of
   // the entire robot.  This is a function of the maximum drive speed and the
@@ -159,5 +159,5 @@ namespace VisionConstants {
   const wpi::fields::Field kFieldLayout = wpi::fields::GetField(wpi::fields::FieldId::FRC_2026_REBUILT_WELDED);
   // Camera focal point position and orientation relative to the robot origin
   constexpr wpi::math::Transform3d kRobotToCam =
-      wpi::math::Transform3d(wpi::math::Translation3d(0.5_m, 0.0_m, 0.5_m), wpi::math::Rotation3d(0_rad, 0_rad, 0_rad));
+    wpi::math::Transform3d(wpi::math::Translation3d(0.5_m, 0.0_m, 0.5_m), wpi::math::Rotation3d(0_rad, 0_rad, 0_rad));
 } // namespace VisionConstants

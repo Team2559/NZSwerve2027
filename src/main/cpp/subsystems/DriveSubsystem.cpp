@@ -73,17 +73,17 @@ DriveSubsystem::DriveSubsystem() :
     table{wpi::telemetry::GetTable("Drive")} {
   const wpi::math::Pose3d initialPose = m_poseEstimator.GetEstimatedPosition();
 
-  auto &xTable = table.GetTable("X");
+  auto& xTable = table.GetTable("X");
   xTable.Log("Position", initialPose.X());
   xTable.Log("Setpoint", 0.0_m);
   xTable.Log("Output", 0.0);
 
-  auto &yTable = table.GetTable("Y");
+  auto& yTable = table.GetTable("Y");
   yTable.Log("Position", initialPose.Y());
   yTable.Log("Setpoint", 0.0_m);
   yTable.Log("Output", 0.0);
 
-  auto &rTable = table.GetTable("R");
+  auto& rTable = table.GetTable("R");
   rTable.Log("Position", initialPose.Rotation().Z().convert<wpi::units::deg>());
   rTable.Log("Setpoint", 0.0_deg);
   rTable.Log("Output", 0.0);
@@ -125,11 +125,7 @@ void DriveSubsystem::SimulationPeriodic() {
   constexpr wpi::units::millisecond_t loopRate = 20_ms;
   m_poseEstimator.ResetPose(
     m_poseEstimator.GetEstimatedPosition() +
-    wpi::math::Transform3d(wpi::math::Transform2d(
-      fieldVelocity.vx * loopRate,
-      fieldVelocity.vy * loopRate,
-      fieldVelocity.omega * loopRate
-    ))
+    wpi::math::Transform3d(wpi::math::Transform2d(fieldVelocity.vx * loopRate, fieldVelocity.vy * loopRate, fieldVelocity.omega * loopRate))
   );
 }
 
@@ -167,7 +163,6 @@ void DriveSubsystem::Drive(wpi::units::meters_per_second_t xSpeed, wpi::units::m
     xSpeed, ySpeed, rot
   };
 
-
   table.Log("X/Output", xSpeed);
   table.Log("Y/Output", ySpeed);
   table.Log("R/Output", rot.convert<wpi::units::deg_per_s>());
@@ -179,7 +174,7 @@ void DriveSubsystem::Drive(wpi::units::meters_per_second_t xSpeed, wpi::units::m
   SetModuleVelocities(kDriveKinematics.ToSwerveModuleVelocities(m_velocity, {x_center, y_center}));
 }
 
-void DriveSubsystem::FollowTrajectory(const choreo::SwerveSample &sample) {
+void DriveSubsystem::FollowTrajectory(const choreo::SwerveSample& sample) {
   wpi::math::Pose2d pose = GetPose().ToPose2d();
 
   wpi::units::radian_t robot_heading = pose.Rotation().Radians();
@@ -233,10 +228,7 @@ const std::array<wpi::math::SwerveModulePosition, 4> DriveSubsystem::GetModulePo
 void DriveSubsystem::SetModuleVelocities(std::array<wpi::math::SwerveModuleVelocity, 4> desiredStates, bool steerOnly) {
   auto [frontLeft, frontRight, rearLeft, rearRight] = desiredStates;
 
-  if (frontLeft.velocity == 0.0_mps &&
-      frontRight.velocity == 0.0_mps &&
-      rearLeft.velocity == 0.0_mps &&
-      rearRight.velocity == 0.0_mps) {
+  if (frontLeft.velocity == 0.0_mps && frontRight.velocity == 0.0_mps && rearLeft.velocity == 0.0_mps && rearRight.velocity == 0.0_mps) {
     frontLeftModule->Stop();
     frontRightModule->Stop();
     rearLeftModule->Stop();
@@ -289,7 +281,7 @@ std::unique_ptr<wpi::cmd::sysid::SysIdRoutine> DriveSubsystem::SteerSysId() {
         rearLeftModule->SetSteerVoltage(steerVoltage);
         rearRightModule->SetSteerVoltage(steerVoltage);
       },
-      [this](wpi::sysid::SysIdRoutineLog *log) {
+      [this](wpi::sysid::SysIdRoutineLog* log) {
         frontLeftModule->LogSteerInfo(log->Motor("frontLeftSteer"));
         frontRightModule->LogSteerInfo(log->Motor("frontRightSteer"));
         rearLeftModule->LogSteerInfo(log->Motor("rearLeftSteer"));
@@ -311,7 +303,7 @@ std::unique_ptr<wpi::cmd::sysid::SysIdRoutine> DriveSubsystem::DriveSysId() {
         rearLeftModule->SetDriveVoltage(driveVoltage);
         rearRightModule->SetDriveVoltage(driveVoltage);
       },
-      [this](wpi::sysid::SysIdRoutineLog *log) {
+      [this](wpi::sysid::SysIdRoutineLog* log) {
         frontLeftModule->LogDriveInfo(log->Motor("frontLeftDrive"));
         frontRightModule->LogDriveInfo(log->Motor("frontRightDrive"));
         rearLeftModule->LogDriveInfo(log->Motor("rearLeftDrive"));

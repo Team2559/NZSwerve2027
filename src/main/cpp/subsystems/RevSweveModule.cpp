@@ -63,7 +63,7 @@ RevSwerveModule::RevSwerveModule(wpi::CANPort canPort, int driveCanID, int steer
   }
 }
 
-void RevSwerveModule::UtilInit(wpi::telemetry::TelemetryTable &table) {
+void RevSwerveModule::UtilInit(wpi::telemetry::TelemetryTable& table) {
   nt_driveController = table.GetTable("Drive Controller");
   nt_steerController = table.GetTable("Steer Controller");
 
@@ -76,7 +76,7 @@ void RevSwerveModule::UtilExit() {
   nt_steerController = {};
 }
 
-static inline void BuildPIDConfig(SparkFlexConfig &config, const PIDUpdate &update) {
+static inline void BuildPIDConfig(SparkFlexConfig& config, const PIDUpdate& update) {
   ClosedLoopSlot slot;
   switch (update.slot) {
     case 0:
@@ -112,7 +112,7 @@ static inline void BuildPIDConfig(SparkFlexConfig &config, const PIDUpdate &upda
   }
 }
 
-void RevSwerveModule::UpdateDrivePID(PIDUpdate &update) {
+void RevSwerveModule::UpdateDrivePID(PIDUpdate& update) {
   if (update.term == PIDUpdate::PIDTerm::FF) {
     driveVff = update.value;
     return;
@@ -122,7 +122,7 @@ void RevSwerveModule::UpdateDrivePID(PIDUpdate &update) {
   driveMotor.Configure(config, rev::ResetMode::kNoResetSafeParameters, rev::PersistMode::kNoPersistParameters);
 }
 
-void RevSwerveModule::UpdateSteerPID(PIDUpdate &update) {
+void RevSwerveModule::UpdateSteerPID(PIDUpdate& update) {
   SparkFlexConfig config;
   BuildPIDConfig(config, update);
   steerMotor.Configure(config, rev::ResetMode::kNoResetSafeParameters, rev::PersistMode::kNoPersistParameters);
@@ -219,7 +219,7 @@ const wpi::math::SwerveModulePosition RevSwerveModule::GetPosition() {
   return {wpi::units::angle::turn_t{driveEncoder.GetPosition().Get()} * kDriveDistancePerRotation, GetSteerPosition()};
 }
 
-void RevSwerveModule::SetDesiredVelocity(wpi::math::SwerveModuleVelocity &velocity) {
+void RevSwerveModule::SetDesiredVelocity(wpi::math::SwerveModuleVelocity& velocity) {
   auto currentAngle = wpi::math::Rotation2d(GetSteerPosition());
   // Allow modules to flip their "positive" direction when rapidly changing requested directions
   velocity.Optimize(currentAngle);

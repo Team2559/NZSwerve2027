@@ -8,8 +8,8 @@
 #include <wpi/commands2/CommandHelper.hpp>
 #include <wpi/commands2/SelectCommand.hpp>
 #include <wpi/commands2/sysid/SysIdRoutine.hpp>
-#include <wpi/opmode/OpMode.hpp>
 #include <wpi/driverstation/RobotState.hpp>
+#include <wpi/opmode/OpMode.hpp>
 
 #include <memory>
 #include <string>
@@ -20,15 +20,15 @@ class SysIdOpMode : public wpi::OpMode {
 public:
   template <std::convertible_to<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>> SysIdRoutinePtr>
   explicit SysIdOpMode(SysIdRoutinePtr routine) :
-    m_routine{routine},
-    m_id{wpi::RobotState::GetOpModeId()}
-  {}
+      m_routine{routine},
+      m_id{wpi::RobotState::GetOpModeId()} {}
 
   ~SysIdOpMode() {};
 
   wpi::cmd::CommandPtr Quasistatic(wpi::cmd::sysid::Direction direction);
 
   wpi::cmd::CommandPtr Dynamic(wpi::cmd::sysid::Direction direction);
+
 private:
   std::unique_ptr<wpi::cmd::sysid::SysIdRoutine> m_routine;
   int64_t m_id;

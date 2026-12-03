@@ -4,9 +4,8 @@
 
 #include "helpers/PIDTuner.hpp"
 
-#include <wpi/tunables/TunableConfig.hpp>
 #include <wpi/tunables/Tunable.hpp>
-
+#include <wpi/tunables/TunableConfig.hpp>
 
 void PIDTuner::LogTo(wpi::telemetry::TelemetryTable& table) const {
   table.Log("P", P);
@@ -25,25 +24,17 @@ std::string_view PIDTuner::GetTunableType() const {
 }
 
 void PIDTuner::PublishTunable(wpi::tunables::TunableTable& table) {
-  table.Publish("P", this, &PIDTuner::P, wpi::tunables::TunableConfig{
-    .onTune = [this](auto& tunable, auto* parent) {
-      handler({PIDUpdate::PIDTerm::P, P, slot});
-    }
-  });
-  table.Publish("I", this, &PIDTuner::I, wpi::tunables::TunableConfig{
-    .onTune = [this](auto& tunable, auto* parent) {
-      handler({PIDUpdate::PIDTerm::I, I, slot});
-    }
-  });
-  table.Publish("D", this, &PIDTuner::D, wpi::tunables::TunableConfig{
-    .onTune = [this](auto& tunable, auto* parent) {
-      handler({PIDUpdate::PIDTerm::D, D, slot});
-    }
-  });
-  table.Publish("I", this, &PIDTuner::FF, wpi::tunables::TunableConfig{
-    .onTune = [this](auto& tunable, auto* parent) {
-      handler({PIDUpdate::PIDTerm::FF, FF, slot});
-    }
-  });
+  table.Publish("P", this, &PIDTuner::P, wpi::tunables::TunableConfig{.onTune = [this](auto& tunable, auto* parent) {
+                  handler({PIDUpdate::PIDTerm::P, P, slot});
+                }});
+  table.Publish("I", this, &PIDTuner::I, wpi::tunables::TunableConfig{.onTune = [this](auto& tunable, auto* parent) {
+                  handler({PIDUpdate::PIDTerm::I, I, slot});
+                }});
+  table.Publish("D", this, &PIDTuner::D, wpi::tunables::TunableConfig{.onTune = [this](auto& tunable, auto* parent) {
+                  handler({PIDUpdate::PIDTerm::D, D, slot});
+                }});
+  table.Publish("I", this, &PIDTuner::FF, wpi::tunables::TunableConfig{.onTune = [this](auto& tunable, auto* parent) {
+                  handler({PIDUpdate::PIDTerm::FF, FF, slot});
+                }});
   table.Publish("slot", this, &PIDTuner::slot);
 }

@@ -4,12 +4,12 @@
 
 #pragma once
 
+#include <wpi/commands2/sysid/SysIdRoutine.hpp>
 #include <wpi/math/kinematics/SwerveModulePosition.hpp>
 #include <wpi/math/kinematics/SwerveModuleVelocity.hpp>
-#include <wpi/commands2/sysid/SysIdRoutine.hpp>
+#include <wpi/telemetry/TelemetryTable.hpp>
 #include <wpi/units/angle.hpp>
 #include <wpi/units/velocity.hpp>
-#include <wpi/telemetry/TelemetryTable.hpp>
 
 #include "helpers/PIDTuner.hpp"
 
@@ -20,12 +20,12 @@ public:
   virtual ~SwerveModule() = default;
 
   // Utility Methods
-  virtual void UtilInit(wpi::telemetry::TelemetryTable &table) = 0;
+  virtual void UtilInit(wpi::telemetry::TelemetryTable& table) = 0;
   virtual void UtilExit() = 0;
 
   // Live PID tuning
-  virtual void UpdateDrivePID(PIDUpdate &update) = 0;
-  virtual void UpdateSteerPID(PIDUpdate &update) = 0;
+  virtual void UpdateDrivePID(PIDUpdate& update) = 0;
+  virtual void UpdateSteerPID(PIDUpdate& update) = 0;
 
   // Is the swerve module in a "healthy" state?
   virtual bool GetStatus() const = 0;
@@ -52,6 +52,6 @@ public:
   // Combined swerve module functions
   virtual const wpi::math::SwerveModuleVelocity GetVelocity() = 0;
   virtual const wpi::math::SwerveModulePosition GetPosition() = 0;
-  virtual void SetDesiredVelocity(wpi::math::SwerveModuleVelocity &state) = 0;
+  virtual void SetDesiredVelocity(wpi::math::SwerveModuleVelocity& state) = 0;
   virtual void Stop() = 0;
 };

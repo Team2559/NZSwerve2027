@@ -1,4 +1,4 @@
-// Copyright (c) FIRST and other WPILib contributors.
+// Copyright (c) FRC 2559, FIRST, and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
@@ -6,17 +6,22 @@
 
 #include "opmode/DriveOnly.hpp"
 
-Robot::Robot() { AddOpModes(); }
+Robot::Robot() {
+  AddOpModes();
+}
 
-void Robot::RobotPeriodic() { wpi::cmd::CommandScheduler::GetInstance().Run(); }
+void Robot::RobotPeriodic() {
+  wpi::cmd::CommandScheduler::GetInstance().Run();
+}
 
 void Robot::AddOpModes() {
-  AddOpMode<DriveOnly>(wpi::RobotMode::TELEOPERATED, "Drive Only",
-                       "Driving OpMode");
+  AddOpMode<DriveOnly>(wpi::RobotMode::TELEOPERATED, "Drive Only", "Driving OpMode");
 
   PublishOpModes();
 }
 
 #ifndef RUNNING_WPILIB_TESTS
-int main() { return wpi::StartRobot<Robot>(); }
+int main() {
+  return wpi::StartRobot<Robot>();
+}
 #endif

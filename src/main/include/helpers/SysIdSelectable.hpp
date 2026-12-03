@@ -25,7 +25,7 @@ enum class SysIdSubroutine {
 class SysIdSelectable : public wpi::tunables::ComplexTunable {
 public:
   template <std::convertible_to<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>... SysIdRoutinePtrs>
-  explicit SysIdSelectable(std::pair<std::string, SysIdRoutinePtrs> &&...routines) {
+  explicit SysIdSelectable(std::pair<std::string, SysIdRoutinePtrs>&&... routines) {
     std::vector<std::string> routine_names{};
 
     (routine_names.push_back(routines.first), ...);
@@ -36,7 +36,7 @@ public:
     }
   }
 
-  explicit SysIdSelectable(std::vector<std::pair<std::string, std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>> &&routines);
+  explicit SysIdSelectable(std::vector<std::pair<std::string, std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>>&& routines);
 
   wpi::cmd::CommandPtr RunSelected();
 
@@ -45,11 +45,11 @@ public:
 
 private:
   static std::vector<std::pair<uint, std::unique_ptr<wpi::cmd::Command>>> ExpandRoutineCommands(
-    std::vector<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>> &routines
+    std::vector<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>>& routines
   );
 
   static std::vector<std::pair<std::string, uint>> ExpandRoutineChoices(
-    std::vector<std::string> &routine_names
+    std::vector<std::string>& routine_names
   );
 
   std::vector<std::unique_ptr<wpi::cmd::sysid::SysIdRoutine>> m_routines{};
