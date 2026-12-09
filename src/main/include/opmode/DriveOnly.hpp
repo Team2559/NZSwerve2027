@@ -19,6 +19,10 @@ public:
   void Start() override;
   void End() override;
 
+  /// Process controller inputs into percentage robot velocities; returns an x,
+  /// y, ω, fieldOriented tuple
+  std::tuple<double, double, double, bool> GetDriveTeleopControls();
+
 private:
   Robot& robot;
 
@@ -33,8 +37,4 @@ private:
 
   void SetupDriverBindings();
   void TeardownDriverBindings();
-
-  /// Process controller inputs into percentage robot velocities; returns an x,
-  /// y, ω, fieldOriented tuple
-  std::tuple<double, double, double, bool> GetDriveTeleopControls();
 };

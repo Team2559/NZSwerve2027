@@ -5,6 +5,7 @@
 #include "Robot.hpp"
 
 #include "opmode/DriveOnly.hpp"
+#include "opmode/DriveTuning.hpp"
 
 Robot::Robot() {
   AddOpModes();
@@ -16,6 +17,7 @@ void Robot::RobotPeriodic() {
 
 void Robot::AddOpModes() {
   AddOpMode<DriveOnly>(wpi::RobotMode::TELEOPERATED, "Drive Only", "Driving OpMode");
+  AddOpMode<DriveTuning>(wpi::RobotMode::UTILITY, "Drive Tuning", "Driving OpMode");
 
   PublishOpModes();
 }
