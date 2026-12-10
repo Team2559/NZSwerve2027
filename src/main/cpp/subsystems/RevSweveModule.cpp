@@ -57,7 +57,8 @@ RevSwerveModule::RevSwerveModule(wpi::CANPort canPort, int driveCanID, int steer
     steerConfig.closedLoop
       .SetFeedbackSensor(FeedbackSensor::kAbsoluteEncoder)
       .PositionWrappingEnabled(true)
-      .Pid(SteerPID::kP, SteerPID::kI, SteerPID::kD);
+      .Pid(SteerPID::kP, SteerPID::kI, SteerPID::kD)
+      .AllowedClosedLoopError(SteerPID::deadband.value());
 
     steerMotor.Configure(steerConfig, rev::ResetMode::kResetSafeParameters, rev::PersistMode::kNoPersistParameters);
   }
@@ -222,7 +223,7 @@ const wpi::math::SwerveModulePosition RevSwerveModule::GetPosition() {
 void RevSwerveModule::SetDesiredVelocity(wpi::math::SwerveModuleVelocity& velocity) {
   auto currentAngle = wpi::math::Rotation2d(GetSteerPosition());
   // Allow modules to flip their "positive" direction when rapidly changing requested directions
-  velocity.Optimize(currentAngle);
+  velocity = velocity.Optimize(currentAngle);
 
   // Reduce speed of misoriented modules
   velocity.velocity *= (velocity.angle - currentAngle).Cos();

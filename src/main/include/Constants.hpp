@@ -62,14 +62,14 @@ namespace DriveConstants {
   // Nominal Wheel Circumference (pi * Diameter): ~0.3192m;
   // 0.3192 / 5.90 => ~0.05401.
 
-  inline constexpr double kDriveGearRatio = 50.0 / 14.0 * 17.0 / 27.0 * 45.0 / 15.0; // approx 6.75
+  inline constexpr double kDriveGearRatio = 50.0 / 16.0 * 17.0 / 27.0 * 45.0 / 15.0; // approx 5.902777777777778
 
   // This should be empirically determined!  This is just an initial guess.
   // This is used for both distance and velocity control. If this is off, it
   // will throw off kMaxDriveSpeed and kMaxTurnRate, as well as drive values.
   inline constexpr wpi::units::unit_t<
-    wpi::units::compound_unit<wpi::units::meter, wpi::units::inverse<wpi::units::turn>>>
-    kDriveDistancePerRotation = 4.00_in * wpi::units::constants::pi / wpi::units::turn_t{kDriveGearRatio};
+      wpi::units::compound_unit<wpi::units::meter, wpi::units::inverse<wpi::units::turn>>>
+      kDriveDistancePerRotation = 4.00_in * wpi::units::constants::pi / wpi::units::turn_t{kDriveGearRatio};
 
   // SDS Mk3 Standard (or Fast) Max Free Speed: 12.1 (or 14.4) feet/second;
   // Review your motor and swerve module configuration for nominal free speed
@@ -79,14 +79,14 @@ namespace DriveConstants {
   constexpr wpi::units::meters_per_second_t kMaxDriveSpeed = 14.4_V * driveMotorPlant.Kv * kDriveDistancePerRotation;
   constexpr double kSlowDrivePercent = 0.80;
 
-  inline constexpr double kSteerGearRatio = 50.0 / 14.0 * 60.0 / 10.0; // approx 21.43
+  inline constexpr double kSteerGearRatio = 50.0 / 16.0 * 60.0 / 10.0; // approx 18.75
 
   // This is used for rotating the robot in place, about it's center.  This
   // may need to be empirically adjusted, but check kDriveMetersPerRotation
   // before making any adjustment here.
   const wpi::units::meter_t kDriveMetersPerSteerCircle =
-    M_PI *
-    wpi::units::math::sqrt(wpi::units::math::pow<2>(kWheelbaseLength) + wpi::units::math::pow<2>(kWheelbaseWidth));
+      M_PI *
+      wpi::units::math::sqrt(wpi::units::math::pow<2>(kWheelbaseLength) + wpi::units::math::pow<2>(kWheelbaseWidth));
 
   // This is the maximum rotational speed -- not of a swerve module, but of
   // the entire robot.  This is a function of the maximum drive speed and the
@@ -121,19 +121,20 @@ namespace DriveConstants {
 
   // Closed loop feedback parameters for module drive speed
   namespace DrivePID {
-    constexpr double kP = 0.3;
+    constexpr double kP = 0.00012225;
     constexpr double kI = 0.0;
-    constexpr double kD = 0.006;
+    constexpr double kD = 0.0;
     constexpr double kS = 0.0;
-    constexpr double kV = (1.0 / driveMotorPlant.Kv / kDriveDistancePerRotation).value();
+    constexpr double kV = 0.10664;
   } // namespace DrivePID
 
   // Closed loop feedback parameters for module steer position
   namespace SteerPID {
-    constexpr double kP = 12.0;
+    constexpr double kP = 5.7604;
     constexpr double kI = 0.0;
-    constexpr double kD = 25.0;
-    constexpr double kS = 0.0088207;
+    constexpr double kD = 446.44;
+    constexpr double kS = 0.042614;
+    constexpr wpi::units::turn_t deadband = 0.01_rad;
   } // namespace SteerPID
 
   // Closed loop feedback for chassis translation
@@ -159,5 +160,5 @@ namespace VisionConstants {
   const wpi::fields::Field kFieldLayout = wpi::fields::GetField(wpi::fields::FieldId::FRC_2026_REBUILT_WELDED);
   // Camera focal point position and orientation relative to the robot origin
   constexpr wpi::math::Transform3d kRobotToCam =
-    wpi::math::Transform3d(wpi::math::Translation3d(0.5_m, 0.0_m, 0.5_m), wpi::math::Rotation3d(0_rad, 0_rad, 0_rad));
+      wpi::math::Transform3d(wpi::math::Translation3d(0.5_m, 0.0_m, 0.5_m), wpi::math::Rotation3d(0_rad, 0_rad, 0_rad));
 } // namespace VisionConstants
